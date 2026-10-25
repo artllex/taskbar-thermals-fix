@@ -11,6 +11,21 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        if (args.FirstOrDefault() == "--gpu-worker" && args.Length == 3 && ulong.TryParse(args[2], out var luid))
+            return GpuSensorProcess.RunWorker(args[1], luid);
+        if (args.FirstOrDefault() == "--gpu-probe" && args.Length >= 2)
+        {
+            int seconds = args.Length > 2 && int.TryParse(args[2], out var value) ? Math.Clamp(value, 1, 120) : 10;
+            using var output = new StreamWriter(args[1], false, new UTF8Encoding(false));
+            var monitor = new GpuActivityMonitor();
+            for (int i = 0; i < seconds; i++)
+            {
+                output.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { TimeUtc = DateTime.UtcNow, Activity = monitor.Read() }));
+                output.Flush();
+                Thread.Sleep(1000);
+            }
+            return 0;
+        }
         ApplicationConfiguration.Initialize();
 
         switch (args.FirstOrDefault())

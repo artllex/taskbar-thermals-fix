@@ -33,12 +33,10 @@ jobs:
       - name: Test installer lifecycle
         shell: pwsh
         run: ./tests/installer.tests.ps1
-      - name: Create checksums
+      - name: Verify release package and licenses
         shell: pwsh
-        run: |
-          $lines = Get-ChildItem dist -File -Filter '*.exe' | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name }
-          $lines | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+        run: ./tests/package.tests.ps1
       - uses: actions/upload-artifact@v7
         with:
-          name: TaskbarThermalsFix-1.0.0
+          name: TaskbarThermalsFix-1.1.0
           path: dist/*

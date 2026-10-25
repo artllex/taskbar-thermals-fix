@@ -1,60 +1,63 @@
 # Taskbar Thermals Fix
 
-[Polski](README.pl.md) · [Download installer](https://github.com/Artllex/taskbar-thermals-fix/releases/latest) · [Report an issue](https://github.com/Artllex/taskbar-thermals-fix/issues)
+[Polski](README.pl.md) · [Download](https://github.com/Artllex/taskbar-thermals-fix/releases/latest) · [Report an issue](https://github.com/Artllex/taskbar-thermals-fix/issues)
 
-Keep the **Taskbar Thermals temperature panel visible when the Windows 11 Start menu is open**, including the sequence **Start → click an empty part of the taskbar**.
+Keep the Windows 11 temperature panel visible and let an unused GPU sleep. Version **1.1.0** includes the GPU power-saving update, the Start menu compatibility mod and the screen capture fixes.
 
-This is an independent compatibility fix for [Quenchh/Taskbar Thermals](https://github.com/Quenchh/taskbar-thermals), implemented as a local [Windhawk](https://windhawk.net/) mod. It also offers an optional application patch for screen capture compatibility.
+This independent project extends [Taskbar Thermals by Quenchh](https://github.com/Quenchh/taskbar-thermals). It is not an official Quenchh or Windhawk release.
 
 ## Download and install
 
-1. Install and run **Taskbar Thermals** and the standard, non-portable **x64 Windhawk** installation.
-2. Download `TaskbarThermalsFix-1.0.0-Setup.exe` from [Releases](https://github.com/Artllex/taskbar-thermals-fix/releases/latest).
-3. Run the installer and choose English or Polish. The standard installation adds only the Start menu compatibility mod.
-4. Optionally select the **screen capture compatibility** component and point it at your existing `TaskbarThermals.exe`.
+1. Install **Taskbar Thermals** and the standard, non-portable **x64 Windhawk** installation.
+2. Download `TaskbarThermalsFix-1.1.0-Setup.exe` from [Releases](https://github.com/Artllex/taskbar-thermals-fix/releases/latest).
+3. Choose **Recommended: GPU power saving and all taskbar fixes** and select the existing `TaskbarThermals.exe`. An upgrade can remember your previous component selection; choose the recommended option to include the GPU fix.
+4. The installer backs up the application and restarts it. Existing display preferences, history, logs, startup configuration and unrelated Windhawk mods are preserved.
 
-Administrator approval is needed to install a Windhawk mod. The installer restarts Taskbar Thermals so the fix can attach cleanly. It preserves temperature settings, history, logs, startup configuration, and unrelated Windhawk mods.
+The application update supports the official framework-dependent **Taskbar Thermals 1.1.0**, documented `1.1.0-local.7` builds and the GPU-safe `1.1.0-local.8` build. Unknown executables and standalone builds are rejected. Select **Start menu compatibility only** to install the Windhawk mod without updating an unsupported application.
 
-The optional application component supports the **official framework-dependent Taskbar Thermals 1.1.0 executable** and the documented local `1.1.0-local.7` build. Other versions, including the standalone executable, can use the Start menu mod without selecting that component. Unknown application files are rejected rather than overwritten. The optional component retains the original application's .NET 8 Desktop Runtime requirement.
+The application requires **.NET 8 Desktop Runtime x64**. The alternative `TaskbarThermals-1.1.0-local.8-win-x64.zip` contains the patched application and licenses; it does not create an autostart entry or install the Windhawk mod.
 
-## What it fixes
+## Changes
 
-| Situation | Component |
+| Situation | Result |
 | --- | --- |
-| The panel disappears behind Start | Windhawk compatibility mod |
-| The panel stays obscured after Start → taskbar click | Windhawk compatibility mod |
-| Opening screen capture causes the application to hide the panel | Optional Taskbar Thermals application patch |
-| A taskbar click briefly covers the panel | Optional application patch adds a reorder event and reduces the fallback refresh interval |
+| NVIDIA is idle or asleep | Its hardware sensors are not opened or polled; no stale temperature is shown |
+| GPU activity resumes | Windows counters detect activity and temperature readings resume |
+| GPU activity stops | The sensor reader exits, allowing the GPU to sleep while CPU monitoring continues |
+| A native GPU sensor call crashes during device changes | The separate reader process can fail without terminating the CPU panel |
+| Start or screen capture covers the panel | The existing Windhawk and application compatibility fixes keep it visible |
 
-Windows moves its taskbar to a separate window band while Start is active. An ordinary always-on-top window cannot follow that transition. The mod synchronizes only the verified Taskbar Thermals window during Explorer's own taskbar band changes; it leaves other applications and the Start menu untouched. It uses private Windows interfaces, so compatibility with future Windows builds needs to be checked. Background: [ADeltaX's original window-band research](https://blog.adeltax.com/window-z-order-in-windows-10/).
+The GPU gate uses passive Windows device power state and adapter-specific GPU Engine counters, rather than using NVIDIA sensor calls to check whether the GPU is asleep. It applies on battery and AC. See [GPU monitoring and verification](docs/gpu-monitoring.md).
+
+The Windhawk mod uses private Windows window-band interfaces, so compatibility with future Windows builds needs checking. Background: [ADeltaX's window-band research](https://blog.adeltax.com/window-z-order-in-windows-10/).
 
 ## Startup and removal
 
-The enabled mod is saved in Windhawk's configuration and loads with Windhawk. Keep Windhawk's startup enabled and Taskbar Thermals' existing startup enabled if you want both after logon. This installer does not create a second autostart entry or change the existing one.
+An existing Taskbar Thermals startup continues to launch the same application path after logon. Keep Windhawk startup enabled for the window-band mod. The installer does not add a second autostart entry or change the existing trigger.
 
-Use **Windows Settings → Apps → Installed apps → Taskbar Thermals Fix → Uninstall** to remove it. The uninstaller restores a previous copy/configuration of the same mod if one existed, or removes its registration if it was newly installed. If the optional application patch was used, it restores the saved executable only when the current file is still the one installed by this package. If you updated it yourself afterward, that newer file is preserved and the original backup is retained in `%ProgramData%\TaskbarThermalsFix`.
+Uninstall through **Windows Settings → Apps → Installed apps → Taskbar Thermals Fix**. The uninstaller restores the previous mod and, if unchanged since this installation, the backed-up application. A newer user-installed executable is preserved and the original backup remains in `%ProgramData%\TaskbarThermalsFix`.
 
 ## Validation
 
-Initial validation environment: **Windows 11 25H2 x64, build 26200.9711; Windhawk 1.7.3; Taskbar Thermals 1.1.0 / local.7**.
+- The installed application was tested on ASUS ProArt P16 H7606WR / RTX 5070 Ti: idle startup without sensor polling, fresh readings during an actual Direct3D11 task, return to D3 sleep, and continued CPU readings. Ten hardware lifecycle checks passed; the user confirmed the panel remained visible.
+- The installer backend is tested with isolated files and HKCU keys: installation, upgrade, backup restoration, unsupported executable rejection and preservation of newer user files.
+- Release checks verify checksums, identical application binaries in ZIP/installer payload, copyright notices, license texts and exact source references for MPL dependencies.
+- Startup configuration was verified. A physical reboot/logon, sleep/resume and Eco hot-removal are separate hardware checks and have not been claimed as tested.
 
-- The working implementation was checked visually with Start open, after clicking the taskbar, and during screen capture, including three repeated Start-button click sequences.
-- The installer backend is tested in isolated files and registry keys for installation, upgrade, rollback, restoring an existing mod, rejecting unsupported executables, and preserving a newer user-installed executable.
-- A real Windows reboot has not been part of the initial validation. Startup registration and early Explorer initialization are handled, but a reboot test is reported separately from runtime tests.
+## Build
 
-## Build from source
-
-Prerequisites: Windows x64, **.NET SDK 8.0.426** (pinned in `global.json`), the **Windhawk 1.7.3 offline distribution** including its compiler/SDK, and **Inno Setup 6**.
+Windows x64, **.NET SDK 8.0.426** (pinned in `global.json`), **Windhawk 1.7.3** including compiler/SDK, and **Inno Setup 6**:
 
 ```powershell
 .\scripts\build.ps1
 .\tests\installer.tests.ps1
+.\tests\package.tests.ps1
 ```
 
-Use `-Dotnet`, `-WindhawkPath`, or `-InnoCompiler` to select tool locations. Outputs are written to `build/` and `dist/`. Application dependency versions and hashes are pinned in `vendor/TaskbarThermals/packages.lock.json`. The automated workflow builds and tests the same package; publishing a release is a separate, explicit operation.
+Use `-Dotnet`, `-WindhawkPath` or `-InnoCompiler` to select tools. Dependency versions/hashes are locked in `vendor/TaskbarThermals/packages.lock.json`. Output: installer, application ZIP and `SHA256SUMS.txt` in `dist/`.
 
 ## License and attribution
 
-The compatibility mod, installer, and new code are **MIT licensed**; see [LICENSE](LICENSE). The vendored Taskbar Thermals source retains **Quenchh's MIT copyright notice**. The modified application is based on upstream commit `23207757799d2df6d22f2a42825cea81404ccbde`; changes concern foreground/shell detection, taskbar reorder handling, and the placement fallback interval.
+Our compatibility mod, installer and new code use **MIT**, copyright 2026 Artllex: [LICENSE](LICENSE). The application retains **Quenchh's MIT license and copyright**, based on upstream commit `23207757799d2df6d22f2a42825cea81404ccbde`.
 
-Bundled application dependencies retain their own licenses, including MPL-2.0 components. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), the exact source/dependency versions, and the license texts installed with the package. Windhawk itself is a separately installed prerequisite and is not redistributed inside this installer. This project is not an official Quenchh or Windhawk release.
+Unmodified libraries retain their own licenses, including **MPL-2.0**. Both binary distributions contain dependency notices, exact source references and license texts. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Windhawk itself is installed separately and is not redistributed here.

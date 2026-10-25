@@ -111,9 +111,9 @@ try {
   if(!$ApplicationPath -or !(Test-Path -LiteralPath $ApplicationPath) -or [IO.Path]::GetFileName($ApplicationPath) -ne 'TaskbarThermals.exe'){throw 'Choose an existing TaskbarThermals.exe for the optional application patch.'}
   $appHash=(Get-FileHash -LiteralPath $ApplicationPath -Algorithm SHA256).Hash
   $payloadHash=($manifest.Files | Where-Object {$_.Name -eq 'TaskbarThermals.exe'}).SHA256
-  $supported=@('FC0E36618ACC8C35EC12E6265C9DA3C63473E42169ED3FD805D2B647DD36966A','48ADD15552C2F337799EDED772EF1AC4E5FA51F59890519382F06DDAAED48FF3',$payloadHash)
+  $supported=@('FC0E36618ACC8C35EC12E6265C9DA3C63473E42169ED3FD805D2B647DD36966A','48ADD15552C2F337799EDED772EF1AC4E5FA51F59890519382F06DDAAED48FF3','1123A8490130C61A709191F936091337E260F3053E3BD589F8D8DB8F7944B5DF','1244D1B53CE6D070A5E05B90DF0D38F92A7E8206F23D12D03765CCBCAB47E138',$payloadHash)
   if($state.AppPatched){$supported+=@($state.InstalledAppHash)}
-  if($appHash -notin $supported){throw 'Optional screenshot patch supports the official framework-dependent Taskbar Thermals 1.1.0 executable only. Uncheck that component for other versions.'}
+  if($appHash -notin $supported){throw 'Application update supports the official framework-dependent Taskbar Thermals 1.1.0 and documented local builds only. Select Start menu compatibility only for other versions.'}
   if($state.AppPatched -and $state.ApplicationPath -ne $ApplicationPath){throw 'An application patch is already installed at another path. Uninstall it before changing the path.'}
   if(!$state.AppPatched){Copy-Item -LiteralPath $ApplicationPath -Destination (Join-Path $StateRoot 'original-TaskbarThermals.exe') -Force}
  }

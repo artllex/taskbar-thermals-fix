@@ -1,4 +1,4 @@
-#define AppVersion "1.0.0"
+#define AppVersion "1.1.0"
 [Setup]
 AppId={{A43F5E34-0B5A-43DA-9EB3-B10F80A22881}
 AppName=Taskbar Thermals Fix
@@ -29,8 +29,8 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "polish"; MessagesFile: "compiler:Languages\Polish.isl"
 
 [Types]
-Name: "standard"; Description: "{cm:StandardInstall}"
 Name: "full"; Description: "{cm:FullInstall}"
+Name: "standard"; Description: "{cm:StandardInstall}"
 Name: "custom"; Description: "{cm:CustomInstall}"; Flags: iscustom
 
 [Components]
@@ -46,16 +46,16 @@ Source: "..\README.pl.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [CustomMessages]
-english.StandardInstall=Start menu compatibility only
-polish.StandardInstall=Tylko zgodność z menu Start
-english.FullInstall=Start menu compatibility and optional screenshot fix
-polish.FullInstall=Zgodność z menu Start i opcjonalna poprawka zrzutów
+english.StandardInstall=Start menu compatibility only (without GPU power fix)
+polish.StandardInstall=Tylko zgodność z menu Start (bez poprawki GPU)
+english.FullInstall=Recommended: GPU power saving and all taskbar fixes
+polish.FullInstall=Zalecana: oszczędzanie energii GPU i wszystkie poprawki paska
 english.CustomInstall=Custom installation
 polish.CustomInstall=Instalacja niestandardowa
 english.CompatibilityComponent=Windhawk module: keep the panel visible with Start open
 polish.CompatibilityComponent=Moduł Windhawk: widoczny panel przy otwartym menu Start
-english.ApplicationComponent=Optional: patch Taskbar Thermals 1.1.0 for screen capture compatibility
-polish.ApplicationComponent=Opcjonalnie: poprawka zrzutów dla Taskbar Thermals 1.1.0
+english.ApplicationComponent=Application update: GPU power saving and screen capture compatibility
+polish.ApplicationComponent=Aktualizacja aplikacji: oszczędzanie energii GPU i poprawka zrzutów
 english.PathTitle=Taskbar Thermals executable
 polish.PathTitle=Plik wykonywalny Taskbar Thermals
 english.PathSubtitle=Select the existing application to back up and patch.

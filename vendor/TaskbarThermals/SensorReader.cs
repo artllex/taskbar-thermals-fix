@@ -32,9 +32,11 @@ internal sealed record Reading
 /// <summary>Reads CPU/GPU/motherboard sensors. CPU temperature and board sensors need admin rights (PawnIO driver).</summary>
 internal sealed class SensorReader : IDisposable
 {
-    private readonly Computer _computer = new() { IsCpuEnabled = true, IsGpuEnabled = true, IsMotherboardEnabled = true };
+    private readonly Computer _computer = new() { IsCpuEnabled = true, IsGpuEnabled = false, IsMotherboardEnabled = true };
     private readonly IHardware? _cpu;
-    private readonly IHardware? _gpu;
+    private readonly GpuActivityMonitor _gpuActivity = new();
+    private readonly GpuSensorProcess _gpuSensors = new();
+    private GpuActivity? _lastGpuActivity;
     private readonly IHardware[] _boardChips;
     private readonly PerformanceCounter? _cpuUtility;
     private readonly PerformanceCounter? _diskRead, _diskWrite;
@@ -45,9 +47,6 @@ internal sealed class SensorReader : IDisposable
     {
         _computer.Open();
         _cpu = _computer.Hardware.FirstOrDefault(h => h.HardwareType == HardwareType.Cpu);
-        _gpu = _computer.Hardware.FirstOrDefault(h => h.HardwareType == HardwareType.GpuNvidia)
-            ?? _computer.Hardware.FirstOrDefault(h => h.HardwareType == HardwareType.GpuAmd)
-            ?? _computer.Hardware.FirstOrDefault(h => h.HardwareType == HardwareType.GpuIntel);
         _boardChips = _computer.Hardware
             .Where(h => h.HardwareType == HardwareType.Motherboard)
             .SelectMany(h => h.SubHardware)
@@ -129,12 +128,14 @@ internal sealed class SensorReader : IDisposable
     }
 
     public string CpuName => _cpu?.Name ?? "?";
-    public string GpuName => _gpu?.Name ?? "?";
+    public string GpuName => _lastGpuActivity?.Adapter?.Name ?? "?";
 
     public Reading Read()
     {
         _cpu?.Update();
-        _gpu?.Update();
+        var activity = _gpuActivity.Read();
+        _lastGpuActivity = activity;
+        var gpuReading = _gpuSensors.Read(activity);
         foreach (var chip in _boardChips) chip.Update();
 
         float? cpuLoad = null;
@@ -154,7 +155,7 @@ internal sealed class SensorReader : IDisposable
         }
         var (netDown, netUp) = ReadNetwork();
 
-        return new Reading
+        var reading = new Reading
         {
             CpuTemp = PickCpuTemp()?.Value,
             CpuLoad = cpuLoad,
@@ -165,11 +166,11 @@ internal sealed class SensorReader : IDisposable
                 .Max(s => s.Value),
             SocVoltage = Board(SensorType.Voltage, n => n.Contains("SoC")),
             CoreVoltage = Board(SensorType.Voltage, n => n is "Vcore" or "CPU Core" or "CPU VCore"),
-            GpuTemp = (Find(_gpu, SensorType.Temperature, "GPU Core") ?? First(_gpu, SensorType.Temperature))?.Value,
-            GpuLoad = (Find(_gpu, SensorType.Load, "GPU Core") ?? First(_gpu, SensorType.Load))?.Value,
-            GpuPower = (Find(_gpu, SensorType.Power, "GPU Package") ?? First(_gpu, SensorType.Power))?.Value,
-            GpuMemClock = Find(_gpu, SensorType.Clock, "GPU Memory")?.Value,
-            GpuMemTemp = Find(_gpu, SensorType.Temperature, "GPU Memory Junction")?.Value,
+            GpuTemp = gpuReading?.Temp,
+            GpuLoad = activity.Load,
+            GpuPower = gpuReading?.Power,
+            GpuMemClock = gpuReading?.MemoryClock,
+            GpuMemTemp = gpuReading?.MemoryTemp,
             RamUsedGb = ramUsed,
             RamTotalGb = ramTotal,
             NetDown = netDown,
@@ -182,6 +183,17 @@ internal sealed class SensorReader : IDisposable
                 .Select(s => (s.Name, s.Value!.Value))
                 .ToArray(),
         };
+        try
+        {
+            File.WriteAllText(Path.Combine(AppPaths.Dir, "gpu-status.json"), System.Text.Json.JsonSerializer.Serialize(new
+            {
+                UpdatedUtc = DateTime.UtcNow, Adapter = activity.Adapter, activity.Reason,
+                activity.Load, activity.CanReadSensors, WorkerPid = _gpuSensors.WorkerId,
+                _gpuSensors.Requests, _gpuSensors.Responses, reading.CpuTemp, reading.GpuTemp
+            }));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { AppPaths.LogError(ex); }
+        return reading;
     }
 
     private ISensor? PickCpuTemp()
@@ -248,6 +260,7 @@ internal sealed class SensorReader : IDisposable
         _cpuUtility?.Dispose();
         _diskRead?.Dispose();
         _diskWrite?.Dispose();
+        _gpuSensors.Dispose();
         _computer.Close();
     }
 }

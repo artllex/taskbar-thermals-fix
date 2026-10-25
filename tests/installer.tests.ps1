@@ -1,4 +1,4 @@
-param([string]$Payload=(Join-Path (Split-Path -Parent $PSScriptRoot) 'build\payload'))
+param([string]$Payload=(Join-Path (Split-Path -Parent $PSScriptRoot) 'build\payload'), [string]$PreviousApplication)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $testRoot=Join-Path $env:TEMP ('thermals-fix-test-'+[Guid]::NewGuid().ToString('N'))
@@ -61,6 +61,20 @@ try {
  Check ((Get-Content $app -Raw).Trim() -eq 'newer user-installed application') 'Uninstall overwrote a newer application.'
  Check (Test-Path -LiteralPath (Join-Path $state 'original-TaskbarThermals.exe')) 'Uninstall discarded the retained application backup.'
 
+ if($PreviousApplication){
+  # Use an actual earlier supported executable, not a duplicate of the new payload.
+  Copy-Item -LiteralPath (Join-Path $state 'original-TaskbarThermals.exe') -Destination $app -Force
+  Backend Remove
+  Copy-Item -LiteralPath $PreviousApplication -Destination $app -Force
+  $previousHash=(Get-FileHash -LiteralPath $app).Hash
+  $newHash=(Get-FileHash -LiteralPath (Join-Path $Payload 'TaskbarThermals.exe')).Hash
+  Backend Install $true
+  Check ((Get-FileHash -LiteralPath $app).Hash -eq $newHash) 'Upgrade did not install the new application.'
+  Check ((Get-FileHash -LiteralPath (Join-Path $state 'original-TaskbarThermals.exe')).Hash -eq $previousHash) 'Upgrade did not preserve the previous executable.'
+  Backend Install $true
+  Backend Remove
+  Check ((Get-FileHash -LiteralPath $app).Hash -eq $previousHash) 'Uninstall did not restore the actual previous executable.'
+ }
  Write-Output "PASS: $checks installer lifecycle assertions (isolated files and HKCU registry; Windows PowerShell 5.1)."
 } finally {
  if(Test-Path -LiteralPath $registry){Remove-Item -LiteralPath $registry -Recurse -Force}

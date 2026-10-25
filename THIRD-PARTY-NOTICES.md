@@ -6,13 +6,13 @@ Copyright (c) 2026 Quenchh. MIT License, preserved in `vendor/TaskbarThermals/LI
 
 Upstream: https://github.com/Quenchh/taskbar-thermals/tree/23207757799d2df6d22f2a42825cea81404ccbde
 
-The optional patched application uses the upstream 1.1.0 code with shell/fullscreen classification, taskbar reorder handling and placement fallback changes. These source changes are included in this repository. No bundled dependency source has been modified by this project.
+The optional patched application uses the upstream 1.1.0 code with shell/fullscreen classification, taskbar reorder handling, placement fallback changes, passive GPU activity detection and isolated GPU sensor reading. These source changes are included in this repository. No bundled dependency source has been modified by this project.
 
 ## Application dependencies
 
 Exact package versions, content hashes, and dependency relationships are in `vendor/TaskbarThermals/packages.lock.json`. The build generates `payload/DEPENDENCY-NOTICES.md` with package metadata and upstream source links, and includes license texts in `payload/licenses/`.
 
-MPL-2.0 components include LibreHardwareMonitorLib, BlackSharp.Core, DiskInfoToolkit and RAMSPDToolkit-NDD. Their respective source repositories are linked in the generated notices. Source for these unmodified components remains available from their upstream repositories; the package repository commit identifiers from NuGet metadata are used when available.
+MPL-2.0 components include LibreHardwareMonitorLib, BlackSharp.Core, DiskInfoToolkit and RAMSPDToolkit-NDD. Their respective source repositories are linked in the generated notices. Source for these unmodified components is available under MPL-2.0 from their upstream repositories; the package repository commit identifiers from NuGet metadata are used when available.
 
 HidSharp includes its own license file. Mono.Posix.NETStandard and Microsoft .NET libraries retain their upstream notices. License files present in the original NuGet packages are copied into the binary distribution, alongside canonical license texts.
 
