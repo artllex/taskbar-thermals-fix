@@ -16,7 +16,7 @@ An existing Taskbar Thermals autostart continues to use its original
 application path. This ZIP does not add or change autostart entries.
 Keep all license and notice files with this executable when sharing it.
 
-Project and source: https://github.com/Artllex/taskbar-thermals-fix
+Project and source: https://github.com/artllex/taskbar-thermals-fix
 Original Taskbar Thermals: https://github.com/Quenchh/taskbar-thermals
 
 New code: MIT, Copyright (c) 2026 Artllex, see LICENSE.

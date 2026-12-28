@@ -1,6 +1,6 @@
 # Taskbar Thermals Fix
 
-[Polski](README.pl.md) · [Download](https://github.com/Artllex/taskbar-thermals-fix/releases/latest) · [Report an issue](https://github.com/Artllex/taskbar-thermals-fix/issues)
+[Polski](README.pl.md) · [Download](https://github.com/artllex/taskbar-thermals-fix/releases/latest) · [Report an issue](https://github.com/artllex/taskbar-thermals-fix/issues)
 
 Keep the Windows 11 temperature panel visible and let an unused GPU sleep. Version **1.1.0** includes the GPU power-saving update, the Start menu compatibility mod and the screen capture fixes.
 
@@ -9,7 +9,7 @@ This independent project extends [Taskbar Thermals by Quenchh](https://github.co
 ## Download and install
 
 1. Install **Taskbar Thermals** and the standard, non-portable **x64 Windhawk** installation.
-2. Download `TaskbarThermalsFix-1.1.0-Setup.exe` from [Releases](https://github.com/Artllex/taskbar-thermals-fix/releases/latest).
+2. Download `TaskbarThermalsFix-1.1.0-Setup.exe` from [Releases](https://github.com/artllex/taskbar-thermals-fix/releases/latest).
 3. Choose **Recommended: GPU power saving and all taskbar fixes** and select the existing `TaskbarThermals.exe`. An upgrade can remember your previous component selection; choose the recommended option to include the GPU fix.
 4. The installer backs up the application and restarts it. Existing display preferences, history, logs, startup configuration and unrelated Windhawk mods are preserved.
 

@@ -1,6 +1,6 @@
 # Taskbar Thermals Fix
 
-[English](README.md) · [Pobierz](https://github.com/Artllex/taskbar-thermals-fix/releases/latest) · [Zgłoś problem](https://github.com/Artllex/taskbar-thermals-fix/issues)
+[English](README.md) · [Pobierz](https://github.com/artllex/taskbar-thermals-fix/releases/latest) · [Zgłoś problem](https://github.com/artllex/taskbar-thermals-fix/issues)
 
 Widoczny panel temperatur w Windows 11 i możliwość uśpienia nieużywanej karty graficznej. Wersja **1.1.0** zawiera poprawkę oszczędzania energii GPU oraz dotychczasowe poprawki menu Start i zrzutów ekranu.
 
@@ -9,7 +9,7 @@ To niezależne rozszerzenie [Taskbar Thermals autorstwa Quenchh](https://github.
 ## Pobieranie i instalacja
 
 1. Zainstaluj **Taskbar Thermals** i standardową, nieprzenośną wersję **Windhawk x64**.
-2. Pobierz `TaskbarThermalsFix-1.1.0-Setup.exe` z [Releases](https://github.com/Artllex/taskbar-thermals-fix/releases/latest).
+2. Pobierz `TaskbarThermalsFix-1.1.0-Setup.exe` z [Releases](https://github.com/artllex/taskbar-thermals-fix/releases/latest).
 3. Wybierz **Zalecana: oszczędzanie energii GPU i wszystkie poprawki paska** i wskaż obecny `TaskbarThermals.exe`. Aktualizacja może pamiętać wcześniejszy wybór składników; wybierz opcję zalecaną, aby uwzględnić poprawkę GPU.
 4. Instalator wykona kopię programu i uruchomi go ponownie. Zachowa preferencje wyświetlania, historię, logi, autostart i pozostałe mody Windhawk.
 
