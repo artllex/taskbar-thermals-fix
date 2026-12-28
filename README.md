@@ -58,6 +58,6 @@ Use `-Dotnet`, `-WindhawkPath` or `-InnoCompiler` to select tools. Dependency ve
 
 ## License and attribution
 
-Our compatibility mod, installer and new code use **MIT**, copyright 2026 Artllex: [LICENSE](LICENSE). The application retains **Quenchh's MIT license and copyright**, based on upstream commit `23207757799d2df6d22f2a42825cea81404ccbde`.
+Our compatibility mod, installer and new code use **MIT**, copyright 2026 artllex: [LICENSE](LICENSE). The application retains **Quenchh's MIT license and copyright**, based on upstream commit `23207757799d2df6d22f2a42825cea81404ccbde`.
 
 Unmodified libraries retain their own licenses, including **MPL-2.0**. Both binary distributions contain dependency notices, exact source references and license texts. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Windhawk itself is installed separately and is not redistributed here.

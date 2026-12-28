@@ -32,5 +32,5 @@ foreach($package in @('BlackSharp.Core/1.0.7','DiskInfoToolkit/1.1.2','LibreHard
  Check ($notices -match ([regex]::Escape($package)+' \| MPL-2.0 \| https://github.com/[^\s]+/tree/[a-f0-9]{40}')) "Missing precise MPL source reference: $package"
 }
 Check ((Get-Content -Raw -LiteralPath (Join-Path $payload 'TaskbarThermals-LICENSE.txt')) -match 'Copyright \(c\) 2026 Quenchh') 'Upstream copyright is missing.'
-Check ((Get-Content -Raw -LiteralPath (Join-Path $Repository 'LICENSE')) -match 'Copyright \(c\) 2026 Artllex') 'Project copyright is missing.'
+Check ((Get-Content -Raw -LiteralPath (Join-Path $Repository 'LICENSE')) -match 'Copyright \(c\) 2026 artllex') 'Project copyright is missing.'
 Write-Output "PASS: $checks release package and license checks"

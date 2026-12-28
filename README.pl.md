@@ -58,6 +58,6 @@ Parametry `-Dotnet`, `-WindhawkPath` i `-InnoCompiler` wskazują narzędzia. Wer
 
 ## Licencja i autorzy
 
-Nasz moduł zgodności, instalator i nowy kod: **MIT**, copyright 2026 Artllex, [LICENSE](LICENSE). Aplikacja zachowuje **licencję MIT i prawa Quenchh**; bazuje na commicie `23207757799d2df6d22f2a42825cea81404ccbde`.
+Nasz moduł zgodności, instalator i nowy kod: **MIT**, copyright 2026 artllex, [LICENSE](LICENSE). Aplikacja zachowuje **licencję MIT i prawa Quenchh**; bazuje na commicie `23207757799d2df6d22f2a42825cea81404ccbde`.
 
 Niezmienione biblioteki zachowują swoje licencje, w tym **MPL-2.0**. Oba pakiety binarne zawierają noty zależności, dokładne odnośniki do źródeł i teksty licencji. Szczegóły: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Windhawk jest instalowany osobno i nie jest rozpowszechniany w tym pakiecie.

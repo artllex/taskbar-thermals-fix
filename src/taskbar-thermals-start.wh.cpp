@@ -3,7 +3,7 @@
 // @name Taskbar Thermals - Start menu compatibility
 // @description Keep Taskbar Thermals in the taskbar window band during Start transitions
 // @version 1.0.0
-// @author Artllex
+// @author artllex
 // @include explorer.exe
 // @architecture x86-64
 // ==/WindhawkMod==

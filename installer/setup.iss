@@ -3,7 +3,7 @@
 AppId={{A43F5E34-0B5A-43DA-9EB3-B10F80A22881}
 AppName=Taskbar Thermals Fix
 AppVersion={#AppVersion}
-AppPublisher=Artllex
+AppPublisher=artllex
 AppPublisherURL=https://github.com/artllex/taskbar-thermals-fix
 AppSupportURL=https://github.com/artllex/taskbar-thermals-fix/issues
 DefaultDirName={autopf}\Taskbar Thermals Fix

@@ -19,7 +19,7 @@ Keep all license and notice files with this executable when sharing it.
 Project and source: https://github.com/artllex/taskbar-thermals-fix
 Original Taskbar Thermals: https://github.com/Quenchh/taskbar-thermals
 
-New code: MIT, Copyright (c) 2026 Artllex, see LICENSE.
+New code: MIT, Copyright (c) 2026 artllex, see LICENSE.
 Original application: MIT, Copyright (c) 2026 Quenchh,
 see TaskbarThermals-LICENSE.txt.
 Libraries retain their own licenses, including MPL-2.0. Their source
