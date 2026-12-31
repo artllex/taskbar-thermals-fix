@@ -1,7 +1,6 @@
 [CmdletBinding()]
 param(
  [string]$Dotnet='dotnet',
- [string]$WindhawkPath=(Join-Path $env:ProgramFiles 'Windhawk'),
  [string]$InnoCompiler,
  [switch]$SkipInstaller
 )
@@ -10,7 +9,7 @@ $root=Split-Path -Parent $PSScriptRoot
 Push-Location $root
 try {
 $build=Join-Path $root 'build'
-$payload=Join-Path $build 'payload'
+$payload=Join-Path $build 'payload-1.2'
 $dist=Join-Path $root 'dist'
 New-Item -ItemType Directory -Path $payload,$dist -Force | Out-Null
 $project=Join-Path $root 'vendor\TaskbarThermals\TaskbarThermals.csproj'
@@ -19,14 +18,7 @@ if($LASTEXITCODE){throw 'Application dependency restore failed.'}
 & $Dotnet publish $project --no-restore -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeSourceRevisionInInformationalVersion=false -o (Join-Path $build 'application')
 if($LASTEXITCODE){throw 'Application build failed.'}
 Copy-Item -LiteralPath (Join-Path $build 'application\TaskbarThermals.exe') -Destination $payload -Force
-$mod=Join-Path $root 'src\taskbar-thermals-start.wh.cpp'
-$version='1.1.0'
-$modVersion='1.0.0'
-$engine=Join-Path $WindhawkPath 'Engine\1.7.3\64\windhawk.lib'
-if(!(Test-Path -LiteralPath $engine)){throw 'This build uses the Windhawk 1.7.3 SDK. Install the pinned offline distribution first.'}
-& (Join-Path $WindhawkPath 'Compiler\bin\clang++.exe') -std=c++23 -O2 -shared -DUNICODE -D_UNICODE -DWINVER=0x0A00 -D_WIN32_WINNT=0x0A00 -DWH_MOD -include windhawk_api.h -target x86_64-w64-mingw32 '-Wl,--export-all-symbols' $mod $engine -o (Join-Path $payload 'compatibility.dll')
-if($LASTEXITCODE){throw 'Windhawk module build failed.'}
-Copy-Item -LiteralPath $mod -Destination $payload -Force
+$version='1.2.0'
 Copy-Item -LiteralPath (Join-Path $root 'vendor\TaskbarThermals\LICENSE') -Destination (Join-Path $payload 'TaskbarThermals-LICENSE.txt') -Force
 $licenses=Join-Path $payload 'licenses'
 New-Item -ItemType Directory -Path $licenses -Force | Out-Null
@@ -63,7 +55,7 @@ foreach($expression in ($expressions | Sort-Object -Unique)){
 $notices | Set-Content -LiteralPath (Join-Path $payload 'DEPENDENCY-NOTICES.md') -Encoding UTF8
 Copy-Item -LiteralPath (Join-Path $root 'THIRD-PARTY-NOTICES.md') -Destination $payload -Force
 $files=@(Get-ChildItem -LiteralPath $payload -File | Where-Object {$_.Name -ne 'manifest.json'} | ForEach-Object {@{Name=$_.Name;SHA256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}})
-@{Version=$version;ModVersion=$modVersion;Files=$files} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $payload 'manifest.json') -Encoding UTF8
+@{Version=$version;Files=$files} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $payload 'manifest.json') -Encoding UTF8
 if(!$SkipInstaller){
  if(!$InnoCompiler){
   foreach($path in @((Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'),(Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe'))){if(Test-Path -LiteralPath $path){$InnoCompiler=$path;break}}
@@ -73,7 +65,7 @@ if(!$SkipInstaller){
  if($LASTEXITCODE){throw 'Installer compilation failed.'}
 }
 # The application ZIP includes both project/upstream licenses and all dependency notices.
-$appBundle=Join-Path $build 'application-bundle'
+$appBundle=Join-Path $build 'application-bundle-1.2'
 New-Item -ItemType Directory -Path $appBundle -Force | Out-Null
 foreach($name in @('TaskbarThermals.exe','TaskbarThermals-LICENSE.txt','DEPENDENCY-NOTICES.md','THIRD-PARTY-NOTICES.md')){
  Copy-Item -LiteralPath (Join-Path $payload $name) -Destination $appBundle -Force
@@ -82,7 +74,7 @@ Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination $appBundle -Forc
 Copy-Item -LiteralPath (Join-Path $root 'docs\APPLICATION-README.txt') -Destination (Join-Path $appBundle 'README.txt') -Force
 Copy-Item -LiteralPath (Join-Path $root 'docs\gpu-monitoring.md') -Destination $appBundle -Force
 Copy-Item -LiteralPath $licenses -Destination $appBundle -Recurse -Force
-$zip=Join-Path $dist 'TaskbarThermals-1.1.0-local.8-win-x64.zip'
+$zip=Join-Path $dist 'TaskbarThermals-1.2.0-win-x64.zip'
 Compress-Archive -Path (Join-Path $appBundle '*') -DestinationPath $zip -Force
 $releaseFiles=@($zip)
 if(!$SkipInstaller){$releaseFiles+=Join-Path $dist ('TaskbarThermalsFix-'+$version+'-Setup.exe')}

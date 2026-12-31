@@ -8,6 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>icon.ico</ApplicationIcon>
     <AssemblyName>TaskbarThermals</AssemblyName>
     <RootNamespace>TaskbarThermals</RootNamespace>
@@ -15,7 +16,7 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <Version>1.1.0-local.8</Version>
+    <Version>1.2.0</Version>
     <Product>Taskbar Thermals</Product>
     <AssemblyTitle>Taskbar Thermals</AssemblyTitle>
     <Description>Live CPU/GPU temperature and usage on the Windows 11 taskbar</Description>

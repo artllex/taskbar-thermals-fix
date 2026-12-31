@@ -1,6 +1,6 @@
 # GPU monitoring without waking an idle adapter
 
-Local application version: `1.1.0-local.8`.
+Introduced in `1.1.0-local.8`, included in `1.2.0`.
 
 The CPU/motherboard `Computer` has GPU enumeration disabled. Windows Configuration Manager supplies the present display devices, device power state and adapter LUID without opening a Direct3D device or calling NVAPI/NVML. GPU Engine counters are matched to that LUID, including every engine/process for that adapter.
 

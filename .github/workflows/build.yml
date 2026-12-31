@@ -21,10 +21,7 @@ jobs:
             Invoke-WebRequest -Uri $url -OutFile $file
             if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $hash) { throw "Download hash mismatch: $file" }
           }
-          Download-Verified 'https://github.com/ramensoftware/windhawk/releases/download/v1.7.3/windhawk_setup_offline.exe' "$env:RUNNER_TEMP\windhawk.exe" '4D93016570F982326EEBDFC9068E924FF21F6448534EA32672BB4C1D52A8193B'
           Download-Verified 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe' "$env:RUNNER_TEMP\inno.exe" '9C73C3BAE7ED48D44112A0F48E66742C00090BDB5BEF71D9D3C056C66E97B732'
-          $p = Start-Process "$env:RUNNER_TEMP\windhawk.exe" -ArgumentList '/S' -Wait -PassThru -WindowStyle Hidden
-          if ($p.ExitCode -ne 0) { throw "Windhawk installation failed: $($p.ExitCode)" }
           $p = Start-Process "$env:RUNNER_TEMP\inno.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ALLUSERS' -Wait -PassThru -WindowStyle Hidden
           if ($p.ExitCode -ne 0) { throw "Inno Setup installation failed: $($p.ExitCode)" }
       - name: Build installer
@@ -38,5 +35,5 @@ jobs:
         run: ./tests/package.tests.ps1
       - uses: actions/upload-artifact@v7
         with:
-          name: TaskbarThermalsFix-1.1.0
+          name: TaskbarThermalsFix-1.2.0
           path: dist/*

@@ -1,63 +1,26 @@
-# Taskbar Thermals Fix
+# Taskbar Thermals Fix 1.2.0
 
 [English](README.md) · [Pobierz](https://github.com/artllex/taskbar-thermals-fix/releases/latest) · [Zgłoś problem](https://github.com/artllex/taskbar-thermals-fix/issues)
 
-Widoczny panel temperatur w Windows 11 i możliwość uśpienia nieużywanej karty graficznej. Wersja **1.1.0** zawiera poprawkę oszczędzania energii GPU oraz dotychczasowe poprawki menu Start i zrzutów ekranu.
+Niezależna wersja [Taskbar Thermals autorstwa Quenchh](https://github.com/Quenchh/taskbar-thermals) dla Windows 11 x64. **Działa bez Windhawk, bez ładowania modułu do Explorera i bez prywatnych funkcji zmiany warstw okien.**
 
-To niezależne rozszerzenie [Taskbar Thermals autorstwa Quenchh](https://github.com/Quenchh/taskbar-thermals). Nie jest oficjalnym wydaniem Quenchh ani Windhawk.
+## Instalacja
 
-## Pobieranie i instalacja
+Zainstaluj [.NET 8 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/8.0). Wybierz jeden z pakietów w Releases.
 
-1. Zainstaluj **Taskbar Thermals** i standardową, nieprzenośną wersję **Windhawk x64**.
-2. Pobierz `TaskbarThermalsFix-1.1.0-Setup.exe` z [Releases](https://github.com/artllex/taskbar-thermals-fix/releases/latest).
-3. Wybierz **Zalecana: oszczędzanie energii GPU i wszystkie poprawki paska** i wskaż obecny `TaskbarThermals.exe`. Aktualizacja może pamiętać wcześniejszy wybór składników; wybierz opcję zalecaną, aby uwzględnić poprawkę GPU.
-4. Instalator wykona kopię programu i uruchomi go ponownie. Zachowa preferencje wyświetlania, historię, logi, autostart i pozostałe mody Windhawk.
+- **Aktualizacja** — uruchom `TaskbarThermalsFix-1.2.0-Setup.exe` i wskaż istniejący plik TaskbarThermals.exe. Instalator rozpoznaje oficjalną wersję 1.1.0 wymagającą .NET oraz znane kompilacje local.7 i local.8. Odrzuca nieznane pliki. Zachowuje lokalizację programu i dotychczasowe zadanie autostartu. Robi kopię aplikacji i wyłącza tylko poprzedni moduł zainstalowany przez Taskbar Thermals Fix. Windhawk pozostaje zainstalowany. Osobną kopię modułu dodaną ręcznie wyłącz samodzielnie.
+- **Nowa instalacja** — rozpakuj `TaskbarThermals-1.2.0-win-x64.zip` do stałego folderu i uruchom TaskbarThermals.exe. Autostart włączysz prawym przyciskiem myszy na panelu. ZIP nie zastępuje działającej aplikacji ani nie wyłącza starego modułu.
 
-Aktualizacja aplikacji obsługuje oficjalny plik **Taskbar Thermals 1.1.0 wymagający .NET**, udokumentowane kompilacje `1.1.0-local.7` i poprawioną `1.1.0-local.8`. Nieznane pliki i wersje standalone są odrzucane. Dla nieobsługiwanej aplikacji wybierz **Tylko zgodność z menu Start**, aby zainstalować sam moduł Windhawk.
+Do odczytu temperatury CPU potrzebne są [PawnIO](https://pawnio.eu) i uprawnienia administratora. Sumy plików zawiera SHA256SUMS.txt. Aby cofnąć aktualizację, odinstaluj **Taskbar Thermals Fix** w ustawieniach Windows. Kopia oryginału jest w `%ProgramData%\TaskbarThermalsFix`. Deinstalator zachowuje później podmieniony plik aplikacji.
 
-Program wymaga **.NET 8 Desktop Runtime x64**. Alternatywny `TaskbarThermals-1.1.0-local.8-win-x64.zip` zawiera poprawioną aplikację i licencje; nie dodaje autostartu ani modułu Windhawk.
+## Działanie i ograniczenia
 
-## Zmiany
+Panel korzysta z przezroczystego okna potomnego głównego paska zadań. Jeśli Windows odrzuci osadzenie, aplikacja wraca do poprzedniego okna, które Start może zasłonić. Struktura paska nie jest oficjalnym interfejsem rozszerzeń i może się zmienić po aktualizacji Windows. Dalszych testów wymagają różne skale DPI, kilka monitorów i restart Explorera.
 
-| Sytuacja | Działanie |
-| --- | --- |
-| NVIDIA jest bezczynna lub uśpiona | Program nie otwiera ani nie odpytuje jej czujników; nie pokazuje starej temperatury |
-| Karta zaczyna pracować | Liczniki Windows wykrywają aktywność i odczyty temperatury wracają |
-| Karta kończy pracę | Proces czujników kończy działanie, karta może zasnąć, a monitoring CPU działa dalej |
-| Natywny odczyt GPU ulega awarii przy zmianie urządzeń | Osobny proces chroni główny panel CPU przed zamknięciem |
-| Start lub narzędzie zrzutów zasłania panel | Dotychczasowe poprawki Windhawk i aplikacji utrzymują widoczność |
+Narzędzie wycinania jest wyłączone z wykrywania gier pełnoekranowych. [Odczyt GPU](docs/gpu-monitoring.md) wymaga aktywności karty. Przy braku aktywności lub liczników Windows wartości i alerty GPU mogą być niedostępne.
 
-Sprawdzanie aktywności korzysta z pasywnego stanu zasilania urządzenia i liczników właściwego adaptera w Windows, zamiast odpytywać czujniki NVIDIA w celu wykrycia uśpienia. Działa na baterii i zasilaczu. Szczegóły: [monitorowanie GPU i weryfikacja](docs/gpu-monitoring.md).
+## Budowanie i testy
 
-Moduł Windhawk używa prywatnych interfejsów warstw okien Windows, dlatego zgodność z przyszłymi kompilacjami wymaga sprawdzania. Podstawa: [badania ADeltaX](https://blog.adeltax.com/window-z-order-in-windows-10/).
+Windows x64, .NET SDK 8.0.426, PowerShell 7 i Inno Setup 6. Uruchom kolejno `./scripts/build.ps1`, `./tests/installer.tests.ps1` i `./tests/package.tests.ps1`. Wyniki znajdziesz w dist. Otwórz Start, sprawdź odświeżanie panelu, zamknij Start i sprawdź Win+Shift+S oraz Escape.
 
-## Autostart i odinstalowanie
-
-Dotychczasowy autostart Taskbar Thermals uruchamia ten sam plik po zalogowaniu. Dla poprawki warstw okien pozostaw także włączony autostart Windhawk. Instalator nie tworzy drugiego wpisu ani nie zmienia wyzwalacza logowania.
-
-Odinstalowanie: **Ustawienia Windows → Aplikacje → Zainstalowane aplikacje → Taskbar Thermals Fix**. Deinstalator odtwarza poprzedni moduł i kopię aplikacji, jeżeli jej plik nie zmienił się od instalacji. Nowszy program zainstalowany przez użytkownika pozostaje; kopia oryginału jest zachowywana w `%ProgramData%\TaskbarThermalsFix`.
-
-## Weryfikacja
-
-- Zainstalowaną aplikację sprawdzono na ASUS ProArt P16 H7606WR / RTX 5070 Ti: start bez odpytywania czujników nieużywanej karty, świeże temperatury przy rzeczywistym zadaniu Direct3D11, powrót GPU do D3 i dalszy odczyt CPU. Przeszło dziesięć kontroli sprzętowych; użytkownik potwierdził widoczność panelu.
-- Backend instalatora ma odizolowane testy instalacji, aktualizacji, odtwarzania kopii, odrzucania nieznanych plików i zachowania nowszej aplikacji użytkownika.
-- Kontrole wydania sprawdzają sumy plików, zgodność aplikacji w ZIP-ie i instalatorze, prawa autorskie, teksty licencji i dokładne źródła zależności MPL.
-- Sprawdzono konfigurację autostartu. Fizyczny restart i logowanie, uśpienie/wznowienie oraz odłączenie GPU przez Eco pozostają odrębnymi testami sprzętowymi; nie są przedstawiane jako wykonane.
-
-## Budowanie
-
-Windows x64, **.NET SDK 8.0.426** z `global.json`, **Windhawk 1.7.3** z kompilatorem/SDK oraz **Inno Setup 6**:
-
-```powershell
-.\scripts\build.ps1
-.\tests\installer.tests.ps1
-.\tests\package.tests.ps1
-```
-
-Parametry `-Dotnet`, `-WindhawkPath` i `-InnoCompiler` wskazują narzędzia. Wersje i skróty zależności są przypięte w `vendor/TaskbarThermals/packages.lock.json`. W `dist/` powstają instalator, ZIP aplikacji i `SHA256SUMS.txt`.
-
-## Licencja i autorzy
-
-Nasz moduł zgodności, instalator i nowy kod: **MIT**, copyright 2026 artllex, [LICENSE](LICENSE). Aplikacja zachowuje **licencję MIT i prawa Quenchh**; bazuje na commicie `23207757799d2df6d22f2a42825cea81404ccbde`.
-
-Niezmienione biblioteki zachowują swoje licencje, w tym **MPL-2.0**. Oba pakiety binarne zawierają noty zależności, dokładne odnośniki do źródeł i teksty licencji. Szczegóły: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Windhawk jest instalowany osobno i nie jest rozpowszechniany w tym pakiecie.
+[MIT](LICENSE) · [Licencja oryginału](vendor/TaskbarThermals/LICENSE) · [Zależności](THIRD-PARTY-NOTICES.md)

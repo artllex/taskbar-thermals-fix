@@ -3,11 +3,12 @@ $ErrorActionPreference='Stop'
 $checks=0
 function Check([bool]$ok,[string]$message){if(!$ok){throw $message};$script:checks++}
 $dist=Join-Path $Repository 'dist'
-$payload=Join-Path $Repository 'build\payload'
-$installer=Join-Path $dist 'TaskbarThermalsFix-1.1.0-Setup.exe'
-$zip=Join-Path $dist 'TaskbarThermals-1.1.0-local.8-win-x64.zip'
+$payload=Join-Path $Repository 'build\payload-1.2'
+$installer=Join-Path $dist 'TaskbarThermalsFix-1.2.0-Setup.exe'
+$zip=Join-Path $dist 'TaskbarThermals-1.2.0-win-x64.zip'
 Check (Test-Path -LiteralPath $installer) 'Installer is missing.'
 Check (Test-Path -LiteralPath $zip) 'Application ZIP is missing.'
+Check (!(Test-Path (Join-Path $payload 'compatibility.dll'))) 'Legacy module included.'
 $sumLines=@(Get-Content -LiteralPath (Join-Path $dist 'SHA256SUMS.txt'))
 Check ($sumLines.Count -eq 2) 'Checksums must describe exactly the two release assets.'
 foreach($line in $sumLines){
